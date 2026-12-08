@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Alumnos</title>
+</head>
+
+<body>
+
+    <!-- CALCULADORA DE PROMEDIO -->
+
+    <h1>Calculadora de promedio</h1>
+
+    <img src="https://tse4.mm.bing.net/th/id/OIP.Siqw-YsMusssPLuhLgyF5gHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+         alt="Logo del plantel" width="80">
+
+    <br><br>
+
+    <input type="number" id="cal1" min="0" max="10" placeholder="Calificación 1">
+    <input type="number" id="cal2" min="0" max="10" placeholder="Calificación 2">
+    <input type="number" id="cal3" min="0" max="10" placeholder="Calificación 3">
+
+    <br><br>
+
+    <button id="btnCalcular">Calcular</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        const boton = document.getElementById("btnCalcular");
+        const salida = document.getElementById("resultado");
+
+        function obtenerPromedio(a, b, c) {
+            return (a + b + c) / 3;
+        }
+
+        function mostrarMensaje(promedio) {
+            if (promedio >= 6) {
+                return "Aprobado";
+            } else {
+                return "Reprobado";
+            }
+        }
+
+        function calcular() {
+            let c1 = parseFloat(document.getElementById("cal1").value);
+            let c2 = parseFloat(document.getElementById("cal2").value);
+            let c3 = parseFloat(document.getElementById("cal3").value);
+
+            if (isNaN(c1) || isNaN(c2) || isNaN(c3)) {
+                salida.textContent = "Ingresa las tres calificaciones.";
+                return;
+            }
+
+            if (c1 < 0 || c2 < 0 || c3 < 0 ||
+                c1 > 10 || c2 > 10 || c3 > 10) {
+                salida.textContent = "Las calificaciones deben ser de 0 a 10.";
+                return;
+            }
+
+            let promedio = obtenerPromedio(c1, c2, c3);
+            let mensaje = mostrarMensaje(promedio);
+
+            salida.textContent =
+                "Promedio: " + promedio.toFixed(2) + " - " + mensaje;
+
+            document.getElementById("calificacionFinal").value =
+                promedio.toFixed(2);
+        }
+
+        boton.addEventListener("click", calcular);
+    </script>
+
+    <!-- FORMULARIO DE ALUMNOS -->
+
+    <h1>Registro de Alumnos</h1>
+
+    <form id="formulario">
+
+        <label>Nombre:</label>
+        <input type="text" id="nombre" required>
+
+        <br><br>
+
+        <label>Edad:</label>
+        <select id="edad" required>
+            <option value="">Seleccionar</option>
+            <option>16-17</option>
+            <option>18-19</option>
+            <option>20-21</option>
+            <option>22 o mas</option>
+        </select>
+
+        <br><br>
+
+        <label>Grado:</label>
+        <select id="grado" required>
+            <option value="">Seleccionar</option>
+            <option>Primero</option>
+            <option>Segundo</option>
+            <option>Tercero</option>
+            <option>Cuarto</option>
+            <option>Quinto</option>
+            <option>Sexto</option>
+        </select>
+
+        <br><br>
+
+        <label>Grupo:</label>
+        <select id="grupo" required>
+            <option value="">Seleccionar</option>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+            <option>D</option>
+            <option>E</option>
+            <option>F</option>
+            <option>G</option>
+            <option>H</option>
+        </select>
+
+        <br><br>
+
+        <label>Turno:</label>
+        <select id="turno" required>
+            <option value="">Seleccionar</option>
+            <option>Matutino</option>
+            <option>Vespertino</option>
+        </select>
+
+        <br><br>
+
+        <label>Sexo:</label>
+        <select id="sexo" required>
+            <option value="">Seleccionar</option>
+            <option value="M">Masculino (M)</option>
+            <option value="F">Femenino (F)</option>
+        </select>
+
+        <br><br>
+
+        <label>Calificación Final:</label>
+        <input type="number" id="calificacionFinal"
+               min="0" max="10" step="0.01" required readonly>
+
+        <br><br>
+
+        <label>Fecha de Registro:</label>
+        <input type="date" id="fecha" readonly>
+
+        <br><br>
+
+        <button type="submit">Agregar Alumno</button>
+
+    </form>
+
+    <br>
+
+    <!-- TABLA -->
+
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Grado</th>
+                <th>Grupo</th>
+                <th>Turno</th>
+                <th>Sexo</th>
+                <th>Calificación Final</th>
+                <th>Fecha de Registro</th>
+            </tr>
+        </thead>
+
+        <tbody id="tablaAlumnos">
+
+        </tbody>
+
+    </table>
+
+    <script>
+
+        // FECHA AUTOMÁTICA
+
+        document.getElementById("fecha").value =
+            new Date().toLocaleDateString("en-CA");
+
+        // AGREGAR ALUMNOS
+
+        document.getElementById("formulario").addEventListener("submit",
+            function(event) {
+
+                event.preventDefault();
+
+                let nombre = document.getElementById("nombre").value;
+                let edad = document.getElementById("edad").value;
+                let grado = document.getElementById("grado").value;
+                let grupo = document.getElementById("grupo").value;
+                let turno = document.getElementById("turno").value;
+                let sexo = document.getElementById("sexo").value;
+                let calificacion = document.getElementById("calificacionFinal").value;
+                let fecha = document.getElementById("fecha").value;
+
+                if (calificacion === "") {
+                    alert("Primero calcula el promedio.");
+                    return;
+                }
+
+                let tabla = document.getElementById("tablaAlumnos");
+
+                let fila = tabla.insertRow();
+
+                fila.insertCell(0).textContent = nombre;
+                fila.insertCell(1).textContent = edad;
+                fila.insertCell(2).textContent = grado;
+                fila.insertCell(3).textContent = grupo;
+                fila.insertCell(4).textContent = turno;
+                fila.insertCell(5).textContent = sexo;
+                fila.insertCell(6).textContent = calificacion;
+                fila.insertCell(7).textContent = fecha;
+
+                document.getElementById("formulario").reset();
+
+                document.getElementById("calificacionFinal").value = "";
+
+                document.getElementById("fecha").value =
+                    new Date().toLocaleDateString("en-CA");
+
+                document.getElementById("resultado").textContent = "";
+
+            });
+
+    </script>
+
+</body>
+</html>
